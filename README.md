@@ -1,5 +1,7 @@
 # AURELIA（奥蕾莉亚）· 极光星树
 
+**公网地址：** <https://kian869166332-cell.github.io/aurelia-solstice-1225/>
+
 院线级实时三维圣诞树数字艺术，基于 `Three.js`（三维渲染库）、自定义 `GLSL`（着色器语言）与 `PMREM`（预滤波环境贴图）构建。
 
 ## 运行
@@ -75,6 +77,7 @@ git push origin main
 ```
 
 - 仓库：`https://github.com/kian869166332-cell/aurelia-solstice-1225`
-- 公网地址：部署完成后写入此处，并在仓库 Homepage 中同步。
+- 公网地址：https://kian869166332-cell.github.io/aurelia-solstice-1225/
 - 禁止基础检索：页面已加入 `noindex` 元标记，`robots.txt` 允许爬虫读取该指令。
 - 访问边界：任何拿到链接的人都可以访问；搜索引擎收录状态不由 GitHub Pages 提供强制保证，公开仓库仍可能被 GitHub 站内检索。
+
