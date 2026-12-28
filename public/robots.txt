@@ -1,0 +1,4 @@
+# Indexing is disabled through robots meta tags in index.html.
+# Crawling is intentionally allowed so compliant search engines can read the noindex directives.
+User-agent: *
+Allow: /

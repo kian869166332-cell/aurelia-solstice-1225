@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#020812" />
+    <meta name="description" content="AURELIA（奥蕾莉亚）——以实时 GLSL 粒子、极光星穹与真实镜面冰湖缔造的院线级圣诞树数字艺术。" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+    <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+    <title>AURELIA（奥蕾莉亚）· 极光星树</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app" data-phase="0">
+      <canvas id="scene" aria-label="极光之下的粒子圣诞树三维场景"></canvas>
+
+      <div class="screen-grade" aria-hidden="true"></div>
+      <div class="frame-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <div id="loader" class="loader" role="status" aria-live="polite">
+        <div class="loader__halo"></div>
+        <div class="loader__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <p class="loader__kicker">ASSEMBLING STARDUST （凝聚星尘）</p>
+        <div class="loader__title">AURELIA <small>（奥蕾莉亚）</small></div>
+        <div class="loader__bar"><i id="loaderBar"></i></div>
+        <div class="loader__meta"><span>极光圣夜 · 第七层星树</span><strong id="loaderPercent">00</strong></div>
+      </div>
+
+      <header class="topbar">
+        <div class="brand" aria-label="AURELIA（奥蕾莉亚）品牌标识">
+          <svg class="brand__sigil" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 3 28 19 44 13 33 25 46 31 29 31 31 45 24 34 17 45 19 31 2 31 15 25 4 13 20 19Z" />
+            <circle cx="24" cy="24" r="4" />
+          </svg>
+          <div>
+            <span class="brand__name">AURELIA <small>奥蕾莉亚</small></span>
+            <span class="brand__sub">THE CELESTIAL SOLSTICE （天穹冬至）</span>
+          </div>
+        </div>
+
+        <div class="topbar__right">
+          <div class="locale">
+            <span>ARCTIC CIRCLE （北极圈）</span>
+            <strong>66°33′N · 12 / 25</strong>
+          </div>
+          <button id="soundToggle" class="icon-button" type="button" aria-label="开启环境声场" title="开启或关闭环境声场">
+            <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="icon-button__label">AMBIENCE <small>声场</small></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="sound-prompt" id="soundPrompt" role="status" aria-live="polite">
+        <span class="sound-prompt__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>点击右上角“声场”开启实时环境音乐</span>
+      </div>
+
+      <nav class="chapter-rail" aria-label="章节跳转">
+        <span class="chapter-rail__line" aria-hidden="true"></span>
+        <button class="chapter-rail__item is-active" type="button" data-chapter="0" data-time="0" aria-label="跳转到第 1 章：序章 · 冬夜" aria-current="step"><b>01</b><span>序章 · 冬夜</span></button>
+        <button class="chapter-rail__item" type="button" data-chapter="1" data-time="5.75" aria-label="跳转到第 2 章：星树 · 苏醒"><b>02</b><span>星树 · 苏醒</span></button>
+        <button class="chapter-rail__item" type="button" data-chapter="2" data-time="11" aria-label="跳转到第 3 章：星河 · 回旋"><b>03</b><span>星河 · 回旋</span></button>
+        <button class="chapter-rail__item" type="button" data-chapter="3" data-time="18.1" aria-label="跳转到第 4 章：穹顶 · 加冕"><b>04</b><span>穹顶 · 加冕</span></button>
+        <button class="chapter-rail__item" type="button" data-chapter="4" data-time="26.5" aria-label="跳转到第 5 章：极光 · 回声"><b>05</b><span>极光 · 回声</span></button>
+      </nav>
+
+      <section class="hero-copy" aria-labelledby="heroTitle">
+        <p class="eyebrow"><span></span>A WINTER SOLSTICE FABLE （冬至星夜寓言）</p>
+        <h1 id="heroTitle">在极光尽头<br /><em>唤醒一棵星树</em></h1>
+        <p class="hero-copy__body">七层松枝凝成星尘，双螺旋流光沿树身攀升。</p>
+      </section>
+
+      <section class="feature-pill" aria-label="场景数据">
+        <div><strong>68,000+</strong><span>STARDUST（星尘微粒）</span></div>
+        <i></i>
+        <div><strong>07</strong><span>PINE TIERS（松枝层）</span></div>
+        <i></i>
+        <div><strong>03</strong><span>ORBIT RINGS（星轨环）</span></div>
+      </section>
+
+      <nav class="view-controls" aria-label="视角与播放控制">
+        <button class="control-button is-active" id="tourButton" type="button" data-mode="tour">
+          <span class="control-button__dot"></span>
+          <span>CINEMATIC TOUR <small>电影巡游</small></span>
+        </button>
+        <button class="control-button" id="freeButton" type="button" data-mode="free">
+          <span class="control-button__dot"></span>
+          <span>FREE VIEW <small>自由视角</small></span>
+        </button>
+        <button class="control-button control-button--icon" id="replayButton" type="button" aria-label="重播电影运镜" title="重播电影运镜">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V3m0 0h5M5 3l3.2 3.1A8 8 0 1 1 4 12" /></svg>
+        </button>
+      </nav>
+
+      <div class="timeline" aria-label="电影巡游进度">
+        <div class="timeline__labels">
+          <span id="phaseName">序章 · 冬夜</span>
+          <span id="timecode">00:00 / 00:44</span>
+        </div>
+        <div class="timeline__track" id="timelineTrack" role="slider" tabindex="0" aria-label="电影巡游进度，可点击或使用左右方向键定位" aria-valuemin="0" aria-valuemax="44" aria-valuenow="0"><i id="timelineFill"></i><b id="timelineHandle"></b></div>
+        <div class="timeline__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="hint" id="hint"><span class="mouse-icon" aria-hidden="true"></span><span>拖动探索星穹 · 滚轮调整景距</span></div>
+
+      <div id="webglFallback" class="fallback" hidden>
+        <p>WEBGL 2 （网页三维图形接口）未能启用</p>
+        <span>请使用支持硬件加速的现代浏览器打开此作品。</span>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
+
