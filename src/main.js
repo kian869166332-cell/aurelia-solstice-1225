@@ -7,6 +7,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createWorld } from './world/index.js';
 import { createCameraRig } from './camera.js';
 import { CelestialAudio } from './audio.js';
+import { initGuestbook } from './guestbook/ui.js';
 
 const app = document.querySelector('#app');
 const canvas = document.querySelector('#scene');
@@ -234,6 +235,9 @@ async function boot() {
     hint.classList.remove('is-visible');
     if (message) showTemporaryHint(message, 1800);
   }
+  const guestbook = initGuestbook({
+    notify: (message) => showTemporaryHint(message, 2600),
+  });
 
   soundToggle.addEventListener('click', async () => {
     let enabled = false;
@@ -408,6 +412,7 @@ async function boot() {
     world,
     rig,
     audio,
+    guestbook,
     snapshot: () => rig.getSnapshot(),
     setTime: (seconds) => {
       elapsed = THREE.MathUtils.clamp(Number(seconds) || 0, 0, rig.duration - 0.01);
@@ -422,6 +427,7 @@ boot().catch((error) => {
   fallback.hidden = false;
   loader.classList.add('is-hidden');
 });
+
 
 
 

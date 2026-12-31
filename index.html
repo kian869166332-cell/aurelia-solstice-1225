@@ -57,6 +57,23 @@
         <span class="sound-prompt__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span>点击右上角“声场”开启实时环境音乐</span>
       </div>
+      <section class="guestbook" id="guestbook" aria-label="访客星语留言墙">
+        <div class="guestbook__bar">
+          <div class="guestbook__label" aria-hidden="true">
+            <span class="guestbook__spark">✦</span>
+            <span>访客星语</span>
+          </div>
+          <div class="guestbook__viewport" id="guestbookViewport" aria-label="访客留言滚动播放">
+            <div class="guestbook__track" id="guestbookTrack">
+              <span class="guestbook__item guestbook__item--empty">正在收集来自星穹的留言…</span>
+            </div>
+          </div>
+          <button class="guestbook__write" id="guestbookOpen" type="button" aria-haspopup="dialog" aria-controls="guestbookModal">
+            <span class="guestbook__write-text">写一句</span>
+            <i aria-hidden="true">+</i>
+          </button>
+        </div>
+      </section>
 
       <nav class="chapter-rail" aria-label="章节跳转">
         <span class="chapter-rail__line" aria-hidden="true"></span>
@@ -105,6 +122,44 @@
       </div>
 
       <div class="hint" id="hint"><span class="mouse-icon" aria-hidden="true"></span><span>拖动探索星穹 · 滚轮调整景距</span></div>
+      <div class="guestbook-modal" id="guestbookModal" hidden>
+        <div class="guestbook-modal__backdrop" data-guestbook-close></div>
+        <section class="guestbook-modal__dialog" id="guestbookDialog" role="dialog" aria-modal="true" aria-labelledby="guestbookTitle" aria-describedby="guestbookDescription" tabindex="-1">
+          <button class="guestbook-modal__close" id="guestbookClose" type="button" aria-label="关闭留言窗口">×</button>
+          <p class="guestbook-modal__eyebrow"><span></span>LEAVE A WISH （留下星语）</p>
+          <h2 id="guestbookTitle">把一句话，留在极光里</h2>
+          <p class="guestbook-modal__description" id="guestbookDescription">你的留言会保存到云端，并出现在页面左上角的滚动星轨中。</p>
+
+          <form class="guestbook-form" id="guestbookForm" novalidate>
+            <label class="guestbook-form__field" for="guestbookNickname">
+              <span>你的名字 <small>可选</small></span>
+              <input id="guestbookNickname" name="nickname" type="text" maxlength="16" autocomplete="off" placeholder="匿名旅人" />
+            </label>
+
+            <label class="guestbook-form__field" for="guestbookMessage">
+              <span>想留下的星语</span>
+              <textarea id="guestbookMessage" name="message" rows="3" maxlength="80" required placeholder="愿此刻的星光，照亮你正在走过的冬夜……"></textarea>
+            </label>
+
+            <div class="guestbook-form__meta">
+              <span class="guestbook-form__counter" id="guestbookCounter">0 / 80</span>
+              <span class="guestbook-form__status" id="guestbookStatus" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="guestbook-form__trap" aria-hidden="true">
+              <label for="guestbookWebsite">网站</label>
+              <input id="guestbookWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button class="guestbook-form__submit" id="guestbookSubmit" type="submit">
+              <span class="guestbook-form__submit-text">让星语升空</span>
+              <i aria-hidden="true"></i>
+            </button>
+          </form>
+
+          <p class="guestbook-modal__privacy">留言将公开展示，请勿填写联系方式、真实姓名或其他隐私信息。</p>
+        </section>
+      </div>
 
       <div id="webglFallback" class="fallback" hidden>
         <p>WEBGL 2 （网页三维图形接口）未能启用</p>
@@ -114,5 +169,6 @@
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
+
 
 

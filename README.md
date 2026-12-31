@@ -38,7 +38,7 @@ npm run preview
 - 底部时间轴：点击或拖动定位；聚焦后可用左右方向键以 2 秒步进，`Home`（起始键）/ `End`（结束键）跳至首尾。
 - 重播按钮 / `Space`（空格键）：从序章重新播放。
 - 声场按钮：开启或关闭实时环境音乐；开启后按钮会显示动态音频柱与“声场开启”。
-- URL 参数 `?t=22`：直接跳转到第 22 秒镜头，便于逐镜头审片。
+- 左上角 `访客星语`：访客可填写可选昵称与最多 80 字留言，提交后立即进入共享滚动队列。\n- URL 参数 `?t=22`：直接跳转到第 22 秒镜头，便于逐镜头审片。
 
 ## 技术栈
 
@@ -47,6 +47,26 @@ npm run preview
 - 自定义 `GLSL` 天空球、粒子、实例化针叶、流光带、全息棱镜、星云内核、冰湖、体积光束与雪山着色器
 - `EffectComposer`（后处理合成器）、`UnrealBloomPass`（泛光通道）、自定义电影胶片调色与 `OutputPass`（输出通道）
 
+## 访客留言墙（Supabase）
+
+留言墙使用 Supabase（云数据库平台）保存共享留言，纯静态 GitHub Pages 即可调用。没有配置云端环境变量时，留言入口会安全降级，3D 场景不受影响。
+
+1. 登录 Supabase 并创建一个免费项目。
+2. 打开 `SQL Editor（数据库语句编辑器）`，完整执行 `supabase/schema.sql`。该脚本会创建留言表、`RLS（行级安全策略）`、匿名只读/新增权限、内容过滤与 20 秒限流触发器。
+3. 在 Supabase 的 `Project Settings -> API（项目设置 -> 接口）` 中复制 `Project URL（项目地址）` 和 `anon public key（公开匿名密钥）`。不要复制或泄露 `service_role key（管理员密钥）`。
+4. 本地开发时复制 `.env.example` 为 `.env.local` 并填入两个值。
+5. GitHub Actions 使用仓库 Variables（变量）构建，执行：
+
+```powershell
+gh variable set VITE_SUPABASE_URL --repo kian869166332-cell/aurelia-solstice-1225 --body "你的项目地址"
+gh variable set VITE_SUPABASE_ANON_KEY --repo kian869166332-cell/aurelia-solstice-1225 --body "你的公开匿名密钥"
+git commit --allow-empty -m "Enable guestbook"
+git push
+```
+
+6. 手动删除留言：Supabase Dashboard -> `Table Editor（表格编辑器）` -> `guest_messages` -> 删除对应行；已打开页面最多 25 秒后自动消失。
+
+留言自动过滤网址、广告词、尖括号、连续重复字符与超长内容；同一浏览器 20 秒内只能提交一次。前端只持有公开匿名密钥，匿名角色不能修改或删除留言。
 ## 分享与公网访问
 
 `http://127.0.0.1:4174/` 是回环地址，只允许当前电脑访问。项目现已改为监听 `0.0.0.0`，并生成可移植的相对路径静态包。
@@ -80,4 +100,5 @@ git push origin main
 - 公网地址：https://kian869166332-cell.github.io/aurelia-solstice-1225/
 - 禁止基础检索：页面已加入 `noindex` 元标记，`robots.txt` 允许爬虫读取该指令。
 - 访问边界：任何拿到链接的人都可以访问；搜索引擎收录状态不由 GitHub Pages 提供强制保证，公开仓库仍可能被 GitHub 站内检索。
+
 
