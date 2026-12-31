@@ -44,6 +44,46 @@ create policy "guest_messages_public_insert"
     and char_length(btrim(content)) between 1 and 80
   );
 
+create or replace function public.guest_messages_contains_profanity(input text)
+returns boolean
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  leet_normalized text;
+  collapsed text;
+  compact text;
+begin
+  leet_normalized := translate(lower(coalesce(input, '')), '0134578@$!', 'oieastbasi');
+  collapsed := regexp_replace(leet_normalized, '([a-z])\1+', '\1', 'g');
+  compact := regexp_replace(collapsed, '[^a-z0-9一-龥]', '', 'g');
+
+  if collapsed ~*
+    '(^|[^a-z])(fuck|fucking|fucked|fucker|motherfucker|motherfucking|shit|shitty|bullshit|bitch|bitches|bastard|asshole|dickhead|cunt|slut|whore|porn|porno|pussy|dildo|nigger|nigga|faggot|retard|retarded|rapist|molest|pedophile|blowjob|handjob|jizz|twat|wank|prick|ass|cock|dick|cum|rape|hell|damn)([^a-z]|$)'
+  then
+    return true;
+  end if;
+
+  if collapsed ~* '(^|[^a-z])(cnm|nmsl|mlgb|wcnm|rnm|nmb|tmd|tnnd|sb|jb)([^a-z]|$)' then
+    return true;
+  end if;
+
+  if compact ~ '(fuck|shit|bitch|cunt|whore|asshole|bastard|motherfuck)' then
+    return true;
+  end if;
+
+  if compact ~
+    '(操你妈|操你媽|操你|肏你|我操|卧槽|臥槽|草泥马|草泥馬|草你妈|草你媽|艹你|傻逼|傻屄|沙比|煞笔|煞筆|脑残|腦殘|智障|白痴|白癡|废物|廢物|垃圾东西|贱人|賤人|贱货|賤貨|婊子|妓女|嫖娼|卖淫|賣淫|强奸|強姦|轮奸|輪姦|迷奸|迷姦|色情|黄片|黃片|黄图|黃圖|裸聊|裸照|做爱|做愛|性交|口交|肛交|鸡巴|雞巴|屌毛|滚蛋|滾蛋|王八蛋|混蛋|杂种|雜種|狗东西|狗東西|畜生|去死|死全家|全家死|不得好死|断子绝孙|斷子絕孫|他妈的|他媽的|你妈的|你媽的|妈的|媽的|妈逼|媽逼|你妈死了|你媽死了)'
+  then
+    return true;
+  end if;
+
+  return compact ~ '(傻[比b屄逼]|傻b)';
+end;
+$$;
+
+revoke execute on function public.guest_messages_contains_profanity(text) from public, anon, authenticated;
 create or replace function public.guest_messages_before_insert()
 returns trigger
 language plpgsql
@@ -63,6 +103,9 @@ begin
 
   if char_length(new.content) < 1 then
     raise exception using errcode = '23514', message = 'invalid_message';
+  end if;
+  if public.guest_messages_contains_profanity(concat_ws(' ', new.nickname, new.content)) then
+    raise exception using errcode = '23514', message = 'profanity_blocked';
   end if;
 
   if concat_ws(' ', new.nickname, new.content) ~*
@@ -98,3 +141,4 @@ create trigger guest_messages_before_insert_trigger
 
 -- No update or delete grants/policies are provided to anon.
 -- Manual moderation: Supabase Dashboard -> Table Editor -> guest_messages -> delete the row.
+

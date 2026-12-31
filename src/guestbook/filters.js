@@ -1,3 +1,5 @@
+import { containsProfanity } from './profanity.js';
+
 export const GUESTBOOK_LIMITS = Object.freeze({
   nickname: 16,
   content: 80,
@@ -51,7 +53,7 @@ export function countChars(value) {
 
 export function containsBlockedContent(value) {
   const text = String(value ?? '');
-  return HARD_BLOCK_PATTERNS.some((pattern) => pattern.test(text)) || /(.)\1{11,}/u.test(text);
+  return HARD_BLOCK_PATTERNS.some((pattern) => pattern.test(text)) || /(.)\1{11,}/u.test(text) || containsProfanity(text);
 }
 
 export function validateGuestMessage({ nickname, content }) {
@@ -69,7 +71,7 @@ export function validateGuestMessage({ nickname, content }) {
     return { ok: false, code: 'too_long', message: `留言最多 ${GUESTBOOK_LIMITS.content} 个字。`, data: clean };
   }
   if (containsBlockedContent(`${clean.nickname} ${normalizedContent}`)) {
-    return { ok: false, code: 'blocked', message: '请勿包含网址、广告或连续重复字符。', data: clean };
+    return { ok: false, code: 'blocked', message: '请勿包含脏话、辱骂、网址、广告或连续重复字符。', data: clean };
   }
 
   return { ok: true, code: 'ok', message: '', data: clean };
@@ -78,5 +80,6 @@ export function validateGuestMessage({ nickname, content }) {
 export function formatTickerContent(value) {
   return cleanContent(value) || '……';
 }
+
 
 

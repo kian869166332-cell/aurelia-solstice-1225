@@ -108,6 +108,9 @@ function mapSupabaseError(payload, status) {
   if (status === 429 || combined.includes('rate_limited')) {
     return new GuestbookError('rate_limited', '星语升空得太快了，请稍等片刻再试。', status);
   }
+  if (combined.includes('profanity_blocked')) {
+    return new GuestbookError('blocked', '这条内容包含脏话或辱骂用语，请修改后再提交。', status);
+  }
   if (combined.includes('blocked_content')) {
     return new GuestbookError('blocked', '这条内容包含网址或广告信息，请修改后再提交。', status);
   }
@@ -191,3 +194,4 @@ export async function createGuestMessage({ nickname, content }) {
   if (!row) throw new GuestbookError('service', '留言已发送，但没有收到云端确认，请刷新页面确认。');
   return normalizeMessage(row);
 }
+
