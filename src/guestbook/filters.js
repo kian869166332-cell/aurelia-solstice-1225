@@ -36,7 +36,6 @@ export function cleanNickname(value) {
 
 function normalizeContent(value) {
   return String(value ?? '')
-    .normalize('NFKC')
     .replace(/[<>\u0000-\u0009\u000b-\u001f\u007f-\u009f]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -79,4 +78,5 @@ export function validateGuestMessage({ nickname, content }) {
 export function formatTickerContent(value) {
   return cleanContent(value) || '……';
 }
+
 
