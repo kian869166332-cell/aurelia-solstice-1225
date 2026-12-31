@@ -14,7 +14,8 @@ const HARD_BLOCK_PATTERNS = [
   /www\./i,
   /t\.me\//i,
   /[a-z0-9-]+\.(?:com|cn|net|org|top|xyz)(?:[\s/]|$)/i,
-  /(加微信|加我微信|代购|刷单|博彩|赌博|色情|约炮|诈骗|贷款|返利)/i,
+  /(加微信|加我微信|加[vV微]|代购|刷单|博彩|赌博|色情|约炮|诈骗|贷款|返利|微商|低价出售)/i,
+  /(买.{0,8}找我|找我买)/i,
 ];
 
 function charLength(value) {
@@ -80,6 +81,7 @@ export function validateGuestMessage({ nickname, content }) {
 export function formatTickerContent(value) {
   return cleanContent(value) || '……';
 }
+
 
 
 
